@@ -4,7 +4,6 @@ let model: tf.LayersModel | null = null;
 
 async function loadModel() {
   if (!model) {
-    // Placeholder: Load pre-trained model or create simple one
     model = tf.sequential({
       layers: [
         tf.layers.dense({ inputShape: [10], units: 64, activation: 'relu' }),
@@ -21,12 +20,10 @@ export async function predictPerformance(campaign: any): Promise<any> {
   try {
     const model = await loadModel();
     
-    // Extract features from campaign
     const features = [
       parseFloat(campaign.budget) || 0,
       campaign.platforms.length,
       campaign.status === 'ACTIVE' ? 1 : 0,
-      // Add 7 more features for 10 total
       ...Array(7).fill(0)
     ];
     

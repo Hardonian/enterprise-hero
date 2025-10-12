@@ -1,13 +1,14 @@
 import { createApp } from './app';
-(async () => {
-  const port = Number(process.env.PORT || 4000);
-  try {
-    const app = await createApp();
-    app.listen(port, () => {
-      console.log(`🚀 Enterprise Integrations API on :${port}`);
-      console.log(`🔗 Health: http://localhost:${port}/health  |  🔧 Integrations: /integrations/*`);
-    });
-  } catch (e) {
-    console.error('❌ Failed to start:', e); process.exit(1);
-  }
-})();
+
+const PORT = process.env.PORT || 4000;
+
+createApp().then(app => {
+  app.listen(PORT, () => {
+    console.log(`✅ Enterprise Hero Backend running on port ${PORT}`);
+    console.log(`📊 GraphQL: http://localhost:${PORT}/graphql`);
+    console.log(`🏥 Health: http://localhost:${PORT}/health`);
+  });
+}).catch(err => {
+  console.error('❌ Failed to start:', err);
+  process.exit(1);
+});
