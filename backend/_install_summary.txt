@@ -1,0 +1,17 @@
+Ensure Termux tooling (node, corepack/pnpm, jq, git): OK
+Pin backend package scripts: OK
+Install runtime deps (Shopify + security + GraphQL v15): OK
+Install dev deps (TypeScript + nodemon): OK
+Create/patch tsconfig (no workspace recursion): OK
+Write .env.example: OK
+Create source directories: OK
+Write src/config/env.ts: OK
+Write src/middleware/security.ts: OK
+Write src/shopify/config.ts: OK
+Write src/shopify/hmac.ts: OK
+Write src/shopify/sessionToken.ts: OK
+Write src/shopify/webhooks.ts: OK
+Write src/lib/metrics.ts: OK
+Write src/lib/db.ts: OK
+Seed data/enterprises.json (if absent): OK
+Write GraphQL types/resolvers: OK

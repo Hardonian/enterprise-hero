@@ -1,0 +1,18 @@
+{
+  "info": { "name": "Enterprise Hero Backend", "_postman_id": "eh-collection", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{BASE_URL}}/health" } },
+    { "name": "GraphQL Service Meta", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{BASE_URL}}/graphql", "body": { "mode":"raw", "raw":"{\"query\":\"query { service { mode version uptime } }\"}" } } },
+    { "name": "OAuth Start", "request": { "method": "GET", "url": "{{BASE_URL}}/shopify/auth?shop={{SHOP_DOMAIN}}" } },
+    { "name": "Admin Products (Embedded)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{SESSION_TOKEN}}"}], "url": "{{BASE_URL}}/shopify/admin/products" } },
+    { "name": "App Proxy Ping", "request": { "method": "GET", "url": "{{BASE_URL}}/shopify/proxy/apps/hero/ping?shop={{SHOP_DOMAIN}}" } },
+    { "name": "App Proxy Products", "request": { "method": "GET", "url": "{{BASE_URL}}/shopify/proxy/apps/hero/products?shop={{SHOP_DOMAIN}}" } },
+    { "name": "Webhook (Test HMAC)", "request": { "method": "POST", "header": [{"key":"X-Shopify-Hmac-Sha256","value":"<calc>"}], "url": "{{BASE_URL}}/shopify/webhooks/app_uninstalled", "body": { "mode":"raw", "raw":"{}" } } },
+    { "name": "Metrics", "request": { "method": "GET", "url": "{{BASE_URL}}/metrics" } }
+  ],
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:4000" },
+    { "key": "SHOP_DOMAIN", "value": "your-shop.myshopify.com" },
+    { "key": "SESSION_TOKEN", "value": "" }
+  ]
+}

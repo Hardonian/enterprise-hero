@@ -1,0 +1,70 @@
+
+[1;36m▶ Ensure Termux tooling (node, corepack/pnpm, jq, git)[0m
+[1;32m✅ Ensure Termux tooling (node, corepack/pnpm, jq, git)[0m
+
+[1;36m▶ Pin backend package scripts[0m
+scripts updated
+[1;32m✅ Pin backend package scripts[0m
+
+[1;36m▶ Install runtime deps (Shopify + security + GraphQL v15)[0m
+../../..                                 | Progress: resolved 0, reused 1, downloaded 0, added 0
+ WARN  deprecated apollo-server-express@3.13.0: The `apollo-server-express` package is part of Apollo Server v2 and v3, which are now end-of-life (as of October 22nd 2023 and October 22nd 2024, respectively). This package's functionality is now found in the `@apollo/server` package. See https://www.apollographql.com/docs/apollo-server/previous-versions/ for more details.
+ WARN  deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+../../..                                 | Progress: resolved 225, reused 222, downloaded 0, added 0
+ WARN  15 deprecated subdependencies found: @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, @shopify/network@3.3.0, @types/minimatch@6.0.0, apollo-datasource@3.3.2, apollo-reporting-protobuf@3.4.0, apollo-server-core@3.13.0, apollo-server-env@4.2.1, apollo-server-errors@3.3.1, apollo-server-plugin-base@3.7.2, apollo-server-types@3.8.0, glob@7.1.6, inflight@1.0.6, lodash.get@4.4.2, rimraf@3.0.2
+../../..                                 | Progress: resolved 691, reused 684, downloaded 0, added 0
+../../..                                 | Progress: resolved 691, reused 684, downloaded 0, added 0, done
+
+Done in 3.4s
+[1;32m✅ Install runtime deps (Shopify + security + GraphQL v15)[0m
+
+[1;36m▶ Install dev deps (TypeScript + nodemon)[0m
+../../..                                 | Progress: resolved 0, reused 1, downloaded 0, added 0
+ WARN  deprecated apollo-server-express@3.13.0: The `apollo-server-express` package is part of Apollo Server v2 and v3, which are now end-of-life (as of October 22nd 2023 and October 22nd 2024, respectively). This package's functionality is now found in the `@apollo/server` package. See https://www.apollographql.com/docs/apollo-server/previous-versions/ for more details.
+ WARN  deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+../../..                                 | Progress: resolved 458, reused 451, downloaded 0, added 0
+ WARN  15 deprecated subdependencies found: @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, @shopify/network@3.3.0, @types/minimatch@6.0.0, apollo-datasource@3.3.2, apollo-reporting-protobuf@3.4.0, apollo-server-core@3.13.0, apollo-server-env@4.2.1, apollo-server-errors@3.3.1, apollo-server-plugin-base@3.7.2, apollo-server-types@3.8.0, glob@7.1.6, inflight@1.0.6, lodash.get@4.4.2, rimraf@3.0.2
+../../..                                 | Progress: resolved 691, reused 684, downloaded 0, added 0, done
+
+Done in 3.2s
+[1;32m✅ Install dev deps (TypeScript + nodemon)[0m
+
+[1;36m▶ Create/patch tsconfig (no workspace recursion)[0m
+tsconfig updated
+[1;32m✅ Create/patch tsconfig (no workspace recursion)[0m
+
+[1;36m▶ Write .env.example[0m
+[1;32m✅ Write .env.example[0m
+
+[1;36m▶ Create source directories[0m
+[1;32m✅ Create source directories[0m
+
+[1;36m▶ Write src/config/env.ts[0m
+[1;32m✅ Write src/config/env.ts[0m
+
+[1;36m▶ Write src/middleware/security.ts[0m
+[1;32m✅ Write src/middleware/security.ts[0m
+
+[1;36m▶ Write src/shopify/config.ts[0m
+[1;32m✅ Write src/shopify/config.ts[0m
+
+[1;36m▶ Write src/shopify/hmac.ts[0m
+[1;32m✅ Write src/shopify/hmac.ts[0m
+
+[1;36m▶ Write src/shopify/sessionToken.ts[0m
+[1;32m✅ Write src/shopify/sessionToken.ts[0m
+
+[1;36m▶ Write src/shopify/webhooks.ts[0m
+[1;32m✅ Write src/shopify/webhooks.ts[0m
+
+[1;36m▶ Write src/lib/metrics.ts[0m
+[1;32m✅ Write src/lib/metrics.ts[0m
+
+[1;36m▶ Write src/lib/db.ts[0m
+[1;32m✅ Write src/lib/db.ts[0m
+
+[1;36m▶ Seed data/enterprises.json (if absent)[0m
+[1;32m✅ Seed data/enterprises.json (if absent)[0m
+
+[1;36m▶ Write GraphQL types/resolvers[0m
+[1;32m✅ Write GraphQL types/resolvers[0m
