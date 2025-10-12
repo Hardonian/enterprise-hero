@@ -1,3 +1,15 @@
+<!-- badges: start -->
+[![Release](https://img.shields.io/github/v/release/shardie-github/enterprise-hero?include_prereleases&sort=semver)](https://github.com/shardie-github/enterprise-hero/releases)
+[![CI](https://github.com/shardie-github/enterprise-hero/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shardie-github/enterprise-hero/actions/workflows/ci.yml)
+[![Release Workflow](https://github.com/shardie-github/enterprise-hero/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/shardie-github/enterprise-hero/actions/workflows/release.yml)
+[![CodeQL](https://github.com/shardie-github/enterprise-hero/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/shardie-github/enterprise-hero/actions/workflows/codeql.yml)
+<!-- badges: end -->
+
+
+
+
+
+
 # 🚀 Enterprise Hero - Sidekick Enterprise Growth Dashboard
 
 [![Build Status](https://github.com/username/enterprise-hero/workflows/CI/badge.svg)](https://github.com/username/enterprise-hero/actions)
