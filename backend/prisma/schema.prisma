@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Enterprise {
+  id              String   @id @default(cuid())
+  name            String
+  shopifyPlusPlan String?
+  sidekickConfig  Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  stores                Store[]
+  sidekickTrainingData  SidekickTrainingData[]
+  campaignOrchestrations CampaignOrchestration[]
+  complianceRecords     ComplianceRecord[]
+  users                 User[]
+
+  @@map("enterprises")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  firstName    String
+  lastName     String
+  role         UserRole @default(USER)
+  enterpriseId String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+
+  @@map("users")
+}
+
+model Store {
+  id           String  @id @default(cuid())
+  enterpriseId String
+  shopDomain   String  @unique
+  accessToken  String  // Encrypted
+  region       String?
+  currency     String?
+  isPrimary    Boolean @default(false)
+  isActive     Boolean @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+
+  @@map("stores")
+  @@index([enterpriseId])
+  @@index([shopDomain])
+}
+
+model SidekickTrainingData {
+  id                 String   @id @default(cuid())
+  enterpriseId       String
+  businessRules      Json
+  trainingDataset    Json
+  modelVersion       String
+  performanceMetrics Json?
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+
+  @@map("sidekick_training_data")
+  @@index([enterpriseId])
+  @@index([modelVersion])
+}
+
+model CampaignOrchestration {
+  id              String        @id @default(cuid())
+  enterpriseId    String
+  campaignName    String
+  platforms       String[]
+  automationRules Json
+  performanceData Json?
+  status          CampaignStatus @default(ACTIVE)
+  budget          Decimal?
+  startDate       DateTime?
+  endDate         DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+
+  @@map("campaign_orchestrations")
+  @@index([enterpriseId])
+  @@index([status])
+}
+
+model ComplianceRecord {
+  id                String            @id @default(cuid())
+  enterpriseId      String
+  auditTrail        Json
+  complianceStatus  ComplianceStatus  @default(PENDING)
+  complianceType    ComplianceType
+  lastAuditDate     DateTime          @default(now())
+  nextAuditDate     DateTime?
+  findings          Json?
+  remediation       Json?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+
+  @@map("compliance_records")
+  @@index([enterpriseId])
+  @@index([complianceStatus])
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  USER
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum ComplianceStatus {
+  PENDING
+  COMPLIANT
+  NON_COMPLIANT
+  UNDER_REVIEW
+}
+
+enum ComplianceType {
+  GDPR
+  PCI_DSS
+  SOC2
+  CCPA
+  HIPAA
+  SOX
+}
