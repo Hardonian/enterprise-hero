@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:00"
+      timezone: "America/Toronto"
+    open-pull-requests-limit: 10
+    target-branch: "main"
+    labels: ["dependencies", "automated"]
+    commit-message:
+      prefix: "deps"
+  - package-ecosystem: "npm"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:15"
+      timezone: "America/Toronto"
+    open-pull-requests-limit: 10
+    target-branch: "main"
+    labels: ["dependencies", "automated"]
+    commit-message:
+      prefix: "deps"
