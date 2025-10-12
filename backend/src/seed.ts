@@ -1,5 +1,4 @@
 import { getPrisma } from './config/database';
-import crypto from 'crypto';
 
 async function seed() {
   const prisma = getPrisma();
@@ -8,6 +7,7 @@ async function seed() {
   const ent = await prisma.enterprise.create({
     data: {
       name: 'Hardonia Demo',
+      slug: 'hardonia-demo',
       shopifyPlusPlan: 'Plus',
     },
   });
@@ -22,7 +22,16 @@ async function seed() {
     },
   });
 
-  console.log('✅ Done');
+  await prisma.store.create({
+    data: {
+      enterpriseId: ent.id,
+      shopDomain: 'hardonia-demo.myshopify.com',
+      accessToken: 'test_token',
+      isPrimary: true,
+    },
+  });
+
+  console.log('✅ Seed complete');
 }
 
 seed().catch(console.error).finally(() => process.exit());

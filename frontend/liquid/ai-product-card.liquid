@@ -1,0 +1,21 @@
+{% comment %} AI-Enhanced Product Card {% endcomment %}
+<div class="eh-product-card" data-product-id="{{ product.id }}">
+  <div class="eh-product-image">
+    <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+  </div>
+  <div class="eh-product-details">
+    <h3>{{ product.title }}</h3>
+    <p class="eh-price">{{ product.price | money }}</p>
+    
+    {% if product.metafields.enterprise_hero.ai_score %}
+    <div class="eh-ai-badge">
+      <span class="eh-ai-icon">🤖</span>
+      <span>{{ product.metafields.enterprise_hero.ai_score }}% Match</span>
+    </div>
+    {% endif %}
+    
+    <button class="eh-add-to-cart" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+      Add to Cart
+    </button>
+  </div>
+</div>

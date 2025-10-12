@@ -1,0 +1,11 @@
+{% comment %} Enterprise Hero App Embed {% endcomment %}
+<div id="enterprise-hero-app" data-enterprise-id="{{ shop.metafields.enterprise_hero.enterprise_id }}">
+  <script>
+    window.ENTERPRISE_HERO_CONFIG = {
+      apiUrl: 'https://api.enterprise-hero.app',
+      shopDomain: '{{ shop.domain }}',
+      enterpriseId: '{{ shop.metafields.enterprise_hero.enterprise_id }}'
+    };
+  </script>
+  <script src="https://cdn.enterprise-hero.app/widget.js" async></script>
+</div>

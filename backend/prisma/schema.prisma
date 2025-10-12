@@ -10,16 +10,21 @@ datasource db {
 model Enterprise {
   id              String   @id @default(cuid())
   name            String
+  slug            String   @unique
+  logo            String?
   shopifyPlusPlan String?
   sidekickConfig  Json?
+  settings        Json?    @default("{}")
+  status          String   @default("ACTIVE")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  stores                Store[]
-  sidekickTrainingData  SidekickTrainingData[]
-  campaignOrchestrations CampaignOrchestration[]
-  complianceRecords     ComplianceRecord[]
-  users                 User[]
+  stores        Store[]
+  users         User[]
+  integrations  Integration[]
+  campaigns     CampaignOrchestration[]
+  auditLogs     AuditLog[]
+  notifications Notification[]
 
   @@map("enterprises")
 }
@@ -29,121 +34,114 @@ model User {
   email        String   @unique
   firstName    String
   lastName     String
-  role         UserRole @default(USER)
+  avatar       String?
+  role         String   @default("USER")
   enterpriseId String
+  isActive     Boolean  @default(true)
+  lastLoginAt  DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+  enterprise    Enterprise     @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  auditLogs     AuditLog[]
+  notifications Notification[]
 
   @@map("users")
+  @@index([enterpriseId])
 }
 
 model Store {
-  id           String  @id @default(cuid())
+  id           String   @id @default(cuid())
   enterpriseId String
-  shopDomain   String  @unique
-  accessToken  String  // Encrypted
+  shopDomain   String   @unique
+  accessToken  String
   region       String?
-  currency     String?
-  isPrimary    Boolean @default(false)
-  isActive     Boolean @default(true)
+  isPrimary    Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  analytics    Json?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
 
   @@map("stores")
   @@index([enterpriseId])
-  @@index([shopDomain])
-}
-
-model SidekickTrainingData {
-  id                 String   @id @default(cuid())
-  enterpriseId       String
-  businessRules      Json
-  trainingDataset    Json
-  modelVersion       String
-  performanceMetrics Json?
-  isActive           Boolean  @default(true)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
-
-  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
-
-  @@map("sidekick_training_data")
-  @@index([enterpriseId])
-  @@index([modelVersion])
 }
 
 model CampaignOrchestration {
-  id              String        @id @default(cuid())
+  id              String   @id @default(cuid())
   enterpriseId    String
   campaignName    String
   platforms       String[]
   automationRules Json
   performanceData Json?
-  status          CampaignStatus @default(ACTIVE)
+  status          String   @default("DRAFT")
   budget          Decimal?
-  startDate       DateTime?
-  endDate         DateTime?
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  aiPredictions   Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
-  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
 
   @@map("campaign_orchestrations")
   @@index([enterpriseId])
   @@index([status])
 }
 
-model ComplianceRecord {
-  id                String            @id @default(cuid())
-  enterpriseId      String
-  auditTrail        Json
-  complianceStatus  ComplianceStatus  @default(PENDING)
-  complianceType    ComplianceType
-  lastAuditDate     DateTime          @default(now())
-  nextAuditDate     DateTime?
-  findings          Json?
-  remediation       Json?
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+model Integration {
+  id           String   @id @default(cuid())
+  enterpriseId String
+  provider     String
+  accessToken  String
+  refreshToken String?
+  expiresAt    DateTime?
+  metadata     Json?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  enterprise Enterprise @relation(fields: [enterpriseId], references: [id])
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
 
-  @@map("compliance_records")
+  @@map("integrations")
+  @@unique([enterpriseId, provider])
   @@index([enterpriseId])
-  @@index([complianceStatus])
 }
 
-enum UserRole {
-  SUPER_ADMIN
-  ADMIN
-  MANAGER
-  USER
+model AuditLog {
+  id           String   @id @default(cuid())
+  enterpriseId String
+  userId       String?
+  action       String
+  resourceType String?
+  resourceId   String?
+  metadata     Json?
+  ipAddress    String?
+  createdAt    DateTime @default(now())
+
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+  @@index([enterpriseId])
+  @@index([userId])
+  @@index([createdAt])
 }
 
-enum CampaignStatus {
-  DRAFT
-  ACTIVE
-  PAUSED
-  COMPLETED
-  CANCELLED
-}
+model Notification {
+  id           String   @id @default(cuid())
+  enterpriseId String
+  userId       String
+  title        String
+  message      String
+  type         String   @default("INFO")
+  isRead       Boolean  @default(false)
+  metadata     Json?
+  createdAt    DateTime @default(now())
 
-enum ComplianceStatus {
-  PENDING
-  COMPLIANT
-  NON_COMPLIANT
-  UNDER_REVIEW
-}
+  enterprise Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-enum ComplianceType {
-  GDPR
-  PCI_DSS
-  SOC2
-  CCPA
-  HIPAA
-  SOX
+  @@map("notifications")
+  @@index([userId, isRead])
+  @@index([enterpriseId])
 }
