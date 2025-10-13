@@ -1,6 +1,6 @@
 import { gql } from 'apollo-server-express';
 
-export const typeDefs = gql\`
+export const typeDefs = gql`
   type User {
     id: ID!
     email: String!
@@ -110,4 +110,4 @@ export const typeDefs = gql\`
     budget: Float
     automationRules: JSON!
   }
-\`;
+`;

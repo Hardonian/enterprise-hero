@@ -1,24 +1,53 @@
-import * as tf from '@tensorflow/tfjs-node';
+let tf: any = null;
+let model: any = null;
 
-let model: tf.LayersModel | null = null;
+async function loadTensorFlow() {
+  if (!tf) {
+    try {
+      tf = await import('@tensorflow/tfjs-node');
+    } catch (e) {
+      console.warn('⚠️  TensorFlow not available:', e.message);
+      return null;
+    }
+  }
+  return tf;
+}
 
 async function loadModel() {
-  if (!model) {
-    model = tf.sequential({
+  const tfModule = await loadTensorFlow();
+  if (!tfModule || model) return model;
+
+  try {
+    model = tfModule.sequential({
       layers: [
-        tf.layers.dense({ inputShape: [10], units: 64, activation: 'relu' }),
-        tf.layers.dense({ units: 32, activation: 'relu' }),
-        tf.layers.dense({ units: 3, activation: 'softmax' })
+        tfModule.layers.dense({ inputShape: [10], units: 64, activation: 'relu' }),
+        tfModule.layers.dense({ units: 32, activation: 'relu' }),
+        tfModule.layers.dense({ units: 3, activation: 'softmax' })
       ]
     });
     model.compile({ optimizer: 'adam', loss: 'categoricalCrossentropy' });
+  } catch (e) {
+    console.error('Failed to create TensorFlow model:', e);
+    return null;
   }
+  
   return model;
 }
 
 export async function predictPerformance(campaign: any): Promise<any> {
   try {
+    const tfModule = await loadTensorFlow();
     const model = await loadModel();
+    
+    if (!tfModule || !model) {
+      return {
+        error: 'AI predictions unavailable',
+        expectedROAS: '0.00',
+        predictedConversions: 0,
+        confidenceScore: '0.0',
+        generatedAt: new Date().toISOString()
+      };
+    }
     
     const features = [
       parseFloat(campaign.budget) || 0,
@@ -27,8 +56,8 @@ export async function predictPerformance(campaign: any): Promise<any> {
       ...Array(7).fill(0)
     ];
     
-    const inputTensor = tf.tensor2d([features]);
-    const prediction = model.predict(inputTensor) as tf.Tensor;
+    const inputTensor = tfModule.tensor2d([features]);
+    const prediction = model.predict(inputTensor);
     const result = await prediction.array();
     
     inputTensor.dispose();
@@ -42,6 +71,12 @@ export async function predictPerformance(campaign: any): Promise<any> {
     };
   } catch (e) {
     console.error('AI prediction error:', e);
-    return { error: 'Prediction unavailable', expectedROAS: '0', predictedConversions: 0 };
+    return {
+      error: 'Prediction failed',
+      expectedROAS: '0.00',
+      predictedConversions: 0,
+      confidenceScore: '0.0',
+      generatedAt: new Date().toISOString()
+    };
   }
 }
