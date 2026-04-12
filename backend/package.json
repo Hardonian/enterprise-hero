@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
-    "@prisma/extension-accelerate": "^2.0.2",
+    "@prisma/extension-accelerate": "^3.0.1",
     "@shopify/shopify-api": "^11.14.1",
     "@supabase/supabase-js": "^2.39.0",
     "@tensorflow/tfjs-node": "^4.15.0",
