@@ -39,7 +39,7 @@
   "devDependencies": {
     "@types/compression": "^1.7.2",
     "@types/cors": "^2.8.19",
-    "@types/express": "^4.17.23",
+    "@types/express": "^5.0.6",
     "@types/lodash": "^4.14.191",
     "@types/morgan": "^1.9.10",
     "@types/node": "^18.19.130",
