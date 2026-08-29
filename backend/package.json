@@ -26,7 +26,7 @@
     "express-rate-limit": "^7.5.1",
     "graphql": "^15.8.0",
     "graphql-type-json": "^0.3.2",
-    "helmet": "^6.2.0",
+    "helmet": "^8.3.0",
     "jose": "^6.1.0",
     "lodash": "^4.17.21",
     "morgan": "^1.10.1",
