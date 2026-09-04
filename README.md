@@ -12,6 +12,10 @@
 
 # 🚀 Enterprise Hero - Sidekick Enterprise Growth Dashboard
 
+<!-- BEGIN: REPO HERO -->
+![enterprise-hero — hero generated locally on the GPU stack](assets/repo-hero.png)
+<!-- END: REPO HERO -->
+
 [![Build Status](https://github.com/username/enterprise-hero/workflows/CI/badge.svg)](https://github.com/username/enterprise-hero/actions)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=enterprise-hero&metric=security_rating)](https://sonarcloud.io/dashboard?id=enterprise-hero)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=enterprise-hero&metric=coverage)](https://sonarcloud.io/dashboard?id=enterprise-hero)
