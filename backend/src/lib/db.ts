@@ -49,7 +49,7 @@ export const EnterpriseRepo = {
     await ensureFile(); const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     const dest = resolve(BACKUP_DIR, `enterprises-\${stamp}.json`); await fs.copyFile(DB_PATH, dest);
     const entries = (await fs.readdir(BACKUP_DIR)).filter(f => f.startsWith("enterprises-") && f.endsWith(".json")).sort();
-    while (entries.length > max) { const stale = entries.shift(); if (stale) await fs.rm(resolve(BACKUP_DIR, stale)).catch(()=>{}); }
+    while (entries.length > max) { const stale = entries.shift(); if (stale) await fs.rm(resolve(BACKUP_DIR, stale)).catch(() => undefined); }
     return dest;
   },
   async importFrom(obj: any): Promise<number> {

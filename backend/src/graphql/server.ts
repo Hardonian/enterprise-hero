@@ -17,5 +17,4 @@ export const apolloServer = new ApolloServer({
     ip: req.ip,
   }),
   introspection: true,
-  playground: process.env.NODE_ENV !== 'production',
 });

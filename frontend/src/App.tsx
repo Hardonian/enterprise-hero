@@ -1,4 +1,3 @@
-import React from 'react';
 import { AppProvider } from '@shopify/polaris';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';

@@ -29,23 +29,22 @@ jobs:
           ./scripts/changelog.sh > CHANGELOG.md
           echo "CHANGELOG_PATH=CHANGELOG.md" >> $GITHUB_OUTPUT
 
-      - name: 🔧 Setup Node + pnpm
+      - name: 🔧 Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'pnpm'
-      - run: corepack enable
-      - run: corepack prepare pnpm@9.12.3 --activate
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
 
       - name: 📦 Install backend deps
         working-directory: backend
-        run: pnpm i
+        run: npm ci
 
       - name: 🏗️ Build backend
         working-directory: backend
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        run: pnpm run build || (echo "Build failed; continuing without artifact" && exit 0)
+        run: npm run build || (echo "Build failed; continuing without artifact" && exit 0)
 
       - name: 📦 Package backend dist (if exists)
         run: |

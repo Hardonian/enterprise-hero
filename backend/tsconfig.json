@@ -24,8 +24,7 @@
     },
     "types": [
       "node",
-      "node",
-      "node"
+      "jest"
     ],
     "incremental": true,
     "tsBuildInfoFile": "./.tsbuildinfo",
